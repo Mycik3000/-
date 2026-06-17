@@ -1,0 +1,44 @@
+Python 3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import numpy as np
+... import matplotlib.pyplot as plt
+...
+... # 1. Исходные данные
+... Lx, Ly = 5.0, 4.0  # Размеры комнаты в метрах
+... nx, ny = 2, 1      # Номера мод (можно менять)
+... c = 343.0          # Скорость звука в воздухе (м/с)
+...
+... # 2. Расчет частоты моды
+... frequency = (c / 2) * np.sqrt((nx / Lx)**2 + (ny / Ly)**2)
+... print(f"Частота моды ({nx}, {ny}): {frequency:.2f} Гц")
+...
+... # 3. Создание координатной сетки
+... x = np.linspace(0, Lx, 200)
+... y = np.linspace(0, Ly, 200)
+... X, Y = np.meshgrid(x, y)
+...
+... # 4. Расчет звукового давления
+... Z = np.cos(nx * np.pi * X / Lx) * np.cos(ny * np.pi * Y / Ly)
+...
+... # 5. Визуализация (2D тепловая карта)
+... plt.figure(figsize=(8, 6))
+... contour = plt.pcolormesh(X, Y, Z, cmap='RdBu_r', shading='auto')
+... plt.colorbar(contour, label='Звуковое давление / Амплитуда')
+... plt.title(f"Акустическая мода ({nx}, {ny}) на частоте {frequency:.2f} Гц")
+... plt.xlabel("Длина (м)")
+... plt.ylabel("Ширина (м)")
+... plt.grid(True, linestyle='--', alpha=0.5)
+... plt.show()
+...
+Частота моды (2, 1): 80.90 Гц
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>>
+>>> опапрол
